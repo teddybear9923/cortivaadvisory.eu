@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortiva Advisory – Rozhodnutí s rozvahou</title>
+<meta name="description" content="Cortiva Advisory poskytuje nezávislé poradenství pro vedení firem – při strategických rozhodnutích, financování a růstu.">
+<meta property="og:title" content="Cortiva Advisory – Rozhodnutí s rozvahou">
+<meta property="og:description" content="Nezávislé poradenství pro vedení firem.">
+<meta property="og:url" content="https://cortivaadvisory.eu/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E2A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E2A2B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23C9A45C' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --petrolej: #0E2A2B;
+    --hlubina: #081B1C;
+    --mosaz: #C9A45C;
+    --kost: #EDE6D8;
+    --mlha: #9FB3AE;
+    --serif: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+    --sans: "Gill Sans", "Gill Sans MT", "Trebuchet MS", "Segoe UI", sans-serif;
+    --okraj: clamp(1.25rem, 5vw, 5rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--petrolej); color: var(--kost); font: 400 1.0625rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--mosaz); outline-offset: 4px; }
+
+  [data-zentrale]:empty { display: none; }
+  .udaj:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  /* Hlavička */
+  .hlava { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem var(--okraj); transition: background-color .4s; }
+  .hlava.plna { background: rgba(8, 27, 28, .92); backdrop-filter: blur(6px); }
+  .znak { font: italic 400 1.4rem/1 var(--serif); text-decoration: none; letter-spacing: .01em; }
+  .hlava nav { display: flex; gap: 2rem; font-size: .95rem; letter-spacing: .04em; }
+  .hlava nav a { text-decoration: none; color: var(--mlha); }
+  .hlava nav a:hover { color: var(--kost); }
+
+  /* Úvod s kompasem */
+  .uvod { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 8rem var(--okraj) clamp(3rem, 10vh, 6rem); overflow: hidden; }
+  .kompas { position: absolute; right: -18vmin; top: 50%; width: 92vmin; height: 92vmin; translate: 0 -50%; color: var(--mosaz); opacity: .55; pointer-events: none; }
+  .kompas svg { width: 100%; height: 100%; transform-origin: 50% 50%; }
+  .uvod h1 { position: relative; font: 400 clamp(3.2rem, 9vw, 8.5rem)/.95 var(--serif); letter-spacing: -.02em; max-width: 11ch; }
+  .uvod h1 em { font-style: italic; color: var(--mosaz); }
+  .uvod p { position: relative; margin-top: 2rem; max-width: 32rem; color: var(--mlha); font-size: 1.15rem; }
+  .uvod .cara { position: relative; height: 1px; background: var(--mosaz); margin-top: 2.5rem; width: min(30rem, 70vw); transform-origin: left; animation: tah 1.6s .3s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes tah { from { transform: scaleX(0); } }
+
+  /* Věta, která se rozsvěcuje slovo po slovu */
+  .kredo-blok { padding: clamp(6rem, 18vh, 12rem) var(--okraj); background: var(--hlubina); }
+  .kredo-blok p { font: 400 clamp(1.9rem, 4.4vw, 3.9rem)/1.2 var(--serif); max-width: 22ch; }
+  .kredo-blok .s { opacity: .16; transition: opacity .25s linear; }
+  .kredo-blok .s.on { opacity: 1; }
+
+  /* Lepkavý nadpis se mění podle oblasti */
+  .oblasti { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(5rem, 12vh, 9rem) var(--okraj); }
+  .lepidlo { position: sticky; top: 30vh; align-self: start; }
+  .lepidlo small { display: block; font-size: .95rem; color: var(--mlha); margin-bottom: 1rem; }
+  .lepidlo .slovo { font: italic 400 clamp(3rem, 7vw, 6.5rem)/1 var(--serif); color: var(--mosaz); display: block; transition: opacity .35s, transform .35s; }
+  .lepidlo .slovo.ven { opacity: 0; transform: translateY(.3em); }
+  .oblast { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgba(201, 164, 92, .35); padding: 2rem 0; }
+  .oblast h3 { font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.2 var(--serif); margin-bottom: 1rem; }
+  .oblast p { color: var(--mlha); max-width: 34rem; }
+  .oblast ul { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+  .oblast li { padding-left: 1.4rem; position: relative; }
+  .oblast li::before { content: ""; position: absolute; left: 0; top: .78em; width: .7rem; height: 1px; background: var(--mosaz); }
+
+  /* Zásady */
+  .zasady { padding: clamp(5rem, 12vh, 8rem) var(--okraj); background: var(--kost); color: var(--petrolej); }
+  .zasady h2 { font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.05 var(--serif); max-width: 14ch; margin-bottom: 3rem; }
+  .zasady-mrizka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
+  .zasady h3 { font: italic 400 1.6rem/1.2 var(--serif); margin-bottom: .6rem; }
+  .zasady p { color: #3E5250; }
+
+  /* Kontakt */
+  .kontakt { padding: clamp(6rem, 16vh, 10rem) var(--okraj) clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt h2 { font: 400 clamp(2.6rem, 6vw, 5.5rem)/1 var(--serif); }
+  .kontakt h2 em { color: var(--mosaz); }
+  .kontakt .vpravo { display: grid; gap: .35rem; color: var(--mlha); }
+  .kontakt .mail { font: italic 400 clamp(1.4rem, 2.4vw, 2rem) var(--serif); color: var(--kost); text-decoration-color: var(--mosaz); text-underline-offset: .25em; margin-bottom: 1rem; overflow-wrap: anywhere; }
+  .kontakt .firma { color: var(--kost); }
+
+  .pata { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem var(--okraj); border-top: 1px solid rgba(201, 164, 92, .35); color: var(--mlha); font-size: .95rem; }
+
+  @media (max-width: 860px) {
+    .hlava nav a:not(.vzdy) { display: none; }
+    .oblasti { grid-template-columns: 1fr; }
+    .lepidlo { position: relative; top: 0; }
+    .oblast { min-height: auto; }
+    .zasady-mrizka, .kontakt { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .uvod .cara { animation: none; }
+    .kredo-blok .s { opacity: 1; transition: none; }
+    .lepidlo .slovo { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hlava" id="hlava">
+  <a class="znak" href="#">Cortiva Advisory</a>
+  <nav aria-label="Navigace">
+    <a href="#oblasti">Oblasti</a>
+    <a href="#zasady">Zásady</a>
+    <a class="vzdy" href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <section class="uvod" aria-labelledby="titulek">
+    <div class="kompas" aria-hidden="true">
+      <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" id="kompas">
+        <circle r="96" stroke-width=".4"/>
+        <circle r="78" stroke-width=".4" stroke-dasharray="1 3"/>
+        <circle r="56" stroke-width=".6"/>
+        <circle r="30" stroke-width=".4"/>
+        <path d="M0-96V96M-96 0H96" stroke-width=".3"/>
+        <path d="M-68-68 68 68M-68 68 68-68" stroke-width=".2"/>
+        <path d="M0-56 9 0 0 56-9 0Z" stroke-width=".6"/>
+        <g stroke-width=".5">
+          <path d="M0-96v8M0 96v-8M-96 0h8M96 0h-8"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1 id="titulek">Rozhodnutí <em>s rozvahou.</em></h1>
+      <div class="cara" aria-hidden="true"></div>
+      <p>Nezávislé poradenství pro vedení firem – když jde o směr, financování nebo růst a na rozhodnutí opravdu záleží.</p>
+    </div>
+  </section>
+
+  <section class="kredo-blok" aria-label="Naše kredo-blok">
+    <p id="kredo">Dobrá rada není ta nejdelší. Je to ta, podle které se dá zítra ráno jednat.</p>
+  </section>
+
+  <section class="oblasti" id="oblasti" aria-labelledby="oblasti-titulek">
+    <div class="lepidlo">
+      <small id="oblasti-titulek">S čím pomáháme</small>
+      <span class="slovo" id="slovo" aria-live="polite">Strategie</span>
+    </div>
+    <div>
+      <article class="oblast" data-slovo="Strategie">
+        <h3>Strategická rozhodnutí</h3>
+        <p>Pomáháme vedení utřídit možnosti, zvážit rizika a zvolit směr, za kterým může stát celý tým.</p>
+        <ul><li>Analýza výchozí situace</li><li>Varianty a jejich dopady</li><li>Jasné doporučení</li></ul>
+      </article>
+      <article class="oblast" data-slovo="Financování">
+        <h3>Financování a investice</h3>
+        <p>Připravíme podklady a provedeme vás jednáním s bankami a investory tak, aby podmínky odpovídaly vašim plánům.</p>
+        <ul><li>Finanční plánování</li><li>Příprava na jednání</li><li>Posouzení nabídek</li></ul>
+      </article>
+      <article class="oblast" data-slovo="Růst">
+        <h3>Růst a změny</h3>
+        <p>Když firma roste nebo se mění, pomáháme udržet řízení přehledné a rozhodování rychlé.</p>
+        <ul><li>Řízení a struktura</li><li>Priority na další období</li><li>Podpora vedení při realizaci</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="zasady" id="zasady" aria-labelledby="zasady-titulek">
+    <h2 id="zasady-titulek">Na čem stavíme</h2>
+    <div class="zasady-mrizka">
+      <div><h3>Nezávislost</h3><p>Doporučujeme to, co je dobré pro vaši firmu – ne to, co se nám hodí prodat.</p></div>
+      <div><h3>Diskrétnost</h3><p>S informacemi o vaší firmě zacházíme s maximální důvěrností.</p></div>
+      <div><h3>Srozumitelnost</h3><p>Mluvíme jasně a bez žargonu. Každé doporučení má zdůvodnění.</p></div>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titulek">
+    <h2 id="kontakt-titulek">Promluvme si <em>v klidu.</em></h2>
+    <div class="vpravo">
+      <a class="mail" data-zentrale="email" href="mailto:konzultace@cortivaadvisory.eu">konzultace@cortivaadvisory.eu</a>
+      <p class="udaj firma"><span data-zentrale="firma">Cortiva Advisory</span></p>
+      <p class="udaj"><span data-zentrale="ansprechpartner"></span></p>
+      <p class="udaj"><span data-zentrale="adresse"></span></p>
+      <p class="udaj"><span data-zentrale="stadt"></span></p>
+      <p class="udaj"><span data-zentrale="land"></span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pata">
+  <span>© <span data-zentrale="firma">Cortiva Advisory</span></span>
+  <a href="/impressum.html">Právní informace</a>
+</footer>
+
+<script>
+(() => {
+  const klid = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const hlava = document.getElementById('hlava')
+
+  // Věta po slovech
+  const kredo = document.getElementById('kredo')
+  kredo.innerHTML = kredo.textContent.trim().split(/\s+/).map((w) => `<span class="s">${w}</span>`).join(' ')
+  const slova = [...kredo.querySelectorAll('.s')]
+
+  // Kompas se otáčí se scrollováním
+  const kompas = document.getElementById('kompas')
+
+  function scroll() {
+    const y = scrollY
+    hlava.classList.toggle('plna', y > 40)
+    if (klid) return
+    kompas.style.transform = `rotate(${y * 0.06}deg)`
+    const r = kredo.getBoundingClientRect()
+    const podil = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)))
+    const n = Math.round(podil * slova.length)
+    slova.forEach((s, i) => s.classList.toggle('on', i < n))
+  }
+  addEventListener('scroll', scroll, { passive: true })
+  scroll()
+
+  // Lepkavé slovo podle aktuální oblasti
+  const slovo = document.getElementById('slovo')
+  const io = new IntersectionObserver((zaznamy) => {
+    for (const z of zaznamy) {
+      if (!z.isIntersecting) continue
+      const nove = z.target.dataset.slovo
+      if (slovo.textContent === nove) continue
+      if (klid) { slovo.textContent = nove; continue }
+      slovo.classList.add('ven')
+      setTimeout(() => { slovo.textContent = nove; slovo.classList.remove('ven') }, 220)
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' })
+  document.querySelectorAll('.oblast').forEach((o) => io.observe(o))
+})()
+</script>
+</body>
+</html>
